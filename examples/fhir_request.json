@@ -1,0 +1,65 @@
+{
+  "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "entry": [
+      {
+        "resource": {
+          "resourceType": "Patient",
+          "id": "patient-123",
+          "gender": "female",
+          "birthDate": "1962-04-11"
+        }
+      },
+      {
+        "resource": {
+          "resourceType": "Condition",
+          "code": {
+            "coding": [
+              {
+                "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                "code": "C34.90",
+                "display": "Non-small cell lung cancer"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "resource": {
+          "resourceType": "Observation",
+          "code": {
+            "text": "ECOG Performance Status"
+          },
+          "valueInteger": 1
+        }
+      },
+      {
+        "resource": {
+          "resourceType": "Observation",
+          "code": {
+            "text": "EGFR mutation"
+          },
+          "valueCodeableConcept": {
+            "text": "Positive"
+          },
+          "valueString": "L858R"
+        }
+      },
+      {
+        "resource": {
+          "resourceType": "MedicationRequest",
+          "medicationCodeableConcept": {
+            "text": "Osimertinib"
+          }
+        }
+      }
+    ]
+  },
+  "options": {
+    "max_results": 10,
+    "include_conflicts": true,
+    "statuses": ["RECRUITING", "NOT_YET_RECRUITING"],
+    "use_sample_data_on_failure": true
+  }
+}

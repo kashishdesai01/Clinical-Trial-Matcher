@@ -1,0 +1,37 @@
+{
+  "profile": {
+    "patient_id_hash": "sha256-demo",
+    "age": 63,
+    "sex": "F",
+    "diagnoses": [
+      {
+        "code_system": "ICD10",
+        "code": "C34.90",
+        "text": "Non-small cell lung cancer"
+      }
+    ],
+    "stage": "IV",
+    "ecog": 1,
+    "biomarkers": [
+      {
+        "gene": "EGFR",
+        "variant": "L858R",
+        "status": "positive"
+      }
+    ],
+    "labs": [],
+    "therapies": [
+      {
+        "name": "Osimertinib"
+      }
+    ],
+    "comorbidities": []
+  },
+  "options": {
+    "max_results": 10,
+    "min_score": 0.0,
+    "include_conflicts": true,
+    "statuses": ["RECRUITING", "NOT_YET_RECRUITING"],
+    "use_sample_data_on_failure": true
+  }
+}

@@ -1,0 +1,83 @@
+Metadata-Version: 2.4
+Name: clinical-trial-matcher
+Version: 0.1.0
+Summary: NSCLC-focused clinical trial matcher MVP
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi<1.0.0,>=0.115.0
+Requires-Dist: httpx<1.0.0,>=0.27.0
+Requires-Dist: pydantic<3.0.0,>=2.8.0
+Requires-Dist: uvicorn<1.0.0,>=0.30.0
+
+# Clinical Trial Matcher (MVP)
+
+Safety-first clinical trial matching API focused on NSCLC (v1 wedge).
+
+## What is implemented
+- FastAPI service with `/v1/match` endpoint
+- Deterministic eligibility and exclusion checks (not LLM-driven)
+- Structured eligibility criteria parser (inclusion/exclusion predicate extraction)
+- Predicate-level traceability (`parsed_criteria` + evidence links)
+- Basic numeric lab and time-window criterion evaluation
+- ULN-aware lab thresholds and unit conversion for common lab units
+- ClinicalTrials.gov v2 live retrieval wrapper
+- Local sample-trial fallback when live API is unavailable
+- Explainable evidence output per criterion
+
+## Quick start
+1. Create a virtual environment and install:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+2. Run server:
+```bash
+uvicorn app.main:app --reload
+```
+
+3. Open docs:
+- `http://127.0.0.1:8000/docs`
+
+4. Call matcher:
+```bash
+curl -X POST "http://127.0.0.1:8000/v1/match" \
+  -H "Content-Type: application/json" \
+  --data @examples/nsclc_request.json
+```
+
+5. Call FHIR matcher:
+```bash
+curl -X POST "http://127.0.0.1:8000/v1/match/fhir" \
+  -H "Content-Type: application/json" \
+  --data @examples/fhir_request.json
+```
+
+## Example request
+```json
+{
+  "profile": {
+    "patient_id_hash": "sha256-demo",
+    "age": 63,
+    "sex": "F",
+    "diagnoses": [{"code_system":"ICD10","code":"C34.90","text":"Non-small cell lung cancer"}],
+    "stage": "IV",
+    "ecog": 1,
+    "biomarkers": [{"gene":"EGFR","variant":"L858R","status":"positive"}],
+    "labs": [],
+    "therapies": [{"name":"Osimertinib"}],
+    "comorbidities": []
+  },
+  "options": {
+    "max_results": 10,
+    "include_conflicts": true,
+    "use_sample_data_on_failure": true
+  }
+}
+```
+
+## Notes
+- This project is decision support only and not medical advice.
+- The matching logic is deliberately conservative and transparent.
+- Audit records are appended to `audit/match_runs.jsonl` with hash-chain linking (`prev_hash`).
